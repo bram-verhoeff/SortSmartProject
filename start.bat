@@ -8,9 +8,6 @@ echo  SortSmart - Sorteerstation Beheerpaneel
 echo  Java: %JAVA_HOME%
 echo ========================================================
 echo.
-call .\mvnw.cmd javafx:run
-if %ERRORLEVEL% NEQ 0 (
-    echo.
-    echo SortSmart is gestopt met een foutcode (%ERRORLEVEL%).
-    pause
-)
+call mvnw.cmd javafx:run
+echo.
+pause

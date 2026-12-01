@@ -92,6 +92,7 @@
     )
   )
 )
+@SET "PATH=%JAVA_HOME%\bin;%PATH%"
 
 @SET MAVEN_JAVA_EXE="%JAVA_HOME%\bin\java.exe"
 @set WRAPPER_LAUNCHER=org.apache.maven.wrapper.MavenWrapperMain
