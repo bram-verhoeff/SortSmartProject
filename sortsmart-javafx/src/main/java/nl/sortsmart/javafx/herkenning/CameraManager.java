@@ -131,7 +131,6 @@ public class CameraManager {
             capture.set(opencv_videoio.CAP_PROP_FRAME_WIDTH, 1280);
             capture.set(opencv_videoio.CAP_PROP_FRAME_HEIGHT, 720);
 
-            cameraBeschikbaar = true;
             foutMelding = null;
             sceneDetector.reset();
 

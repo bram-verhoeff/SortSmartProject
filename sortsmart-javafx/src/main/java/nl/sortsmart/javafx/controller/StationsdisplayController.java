@@ -154,12 +154,15 @@ public class StationsdisplayController implements Initializable {
                 }
         );
 
-        // Geef camera 800ms om op te starten; toon anders nette fallback
+        // Geef camera 2500ms om eerste frame te leveren; toon anders nette fallback
         Platform.runLater(() -> {
-            new Timeline(new KeyFrame(Duration.millis(1200), e -> {
+            new Timeline(new KeyFrame(Duration.millis(2500), e -> {
                 if (!cameraManager.isCameraBeschikbaar()) {
                     cameraFallbackBox.setVisible(true);
-                    cameraStatusLabel.setText("Camera: Niet verbonden (kies foto)");
+                    String melding = cameraManager.getFoutMelding();
+                    cameraStatusLabel.setText(melding != null && !melding.isBlank()
+                            ? "Camera: " + melding
+                            : "Camera: Niet verbonden (kies foto)");
                     cameraStatusLabel.setStyle("-fx-text-fill: #9CA3AF;");
                 }
             })).play();
